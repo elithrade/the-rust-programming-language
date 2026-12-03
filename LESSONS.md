@@ -2,7 +2,7 @@
 
 Revision notes built from the comments in this repo, checked against [The Rust Programming Language](https://doc.rust-lang.org/book/).
 
-Each lesson has the rule, a short sample, and a link to the comment it came from. A **Correction** means the original comment was wrong or incomplete. A few lessons come from code that had no comment (marked "no comment") because the neighbouring lessons need them.
+Each lesson has the rule, a short sample, and a link to the comment it came from. A **Correction** means the original comment was wrong or incomplete. The comments in the code have since been corrected, so the linked lines show the fixed text. The wording quoted here is the original. A few lessons come from code that had no comment (marked "no comment") because the neighbouring lessons need them.
 
 Samples marked `compile_fail` are meant to be rejected, and the error code is in the block header or a comment. You can check every sample in this file with:
 
@@ -32,7 +32,7 @@ rustdoc --test --edition 2021 LESSONS.md
 
 ## Start here: notes to unlearn
 
-| Your comment | What is true | Lesson |
+| Your original comment | What is true | Lesson |
 | --- | --- | --- |
 | A string literal is stored on the stack ([4.1:7](4.1/ownership/src/main.rs#L7)) | The text is in the compiled binary. The `&'static str` (pointer and length) is on the stack. | [2.3](#23-slices-and-str) |
 | Using `s1` after `let s2 = s1` is a double free error ([4.1:11](4.1/ownership/src/main.rs#L11)) | It is a "borrow of moved value" compile error. Moving is how Rust prevents the double free. | [2.1](#21-move-clone-copy) |
@@ -1516,7 +1516,7 @@ The lock guard lives until the end of the loop body, so only one job runs at a t
 
 ## Code in this repo to fix
 
-Good exercises. I ran these on Rust 1.100.1 from a copy of the repo and did not change the code here.
+Good exercises. I found these by running the code on Rust 1.100.1, and they are still unfixed. After fixing `5.1/init_structs` or `10.2/lifetimes`, remove it from `exclude` in `Cargo.toml`. After fixing the test in `11.1/adder`, remove `--skip` from `.github/workflows/ci.yml`.
 
 | Where | Problem | Fix |
 | --- | --- | --- |

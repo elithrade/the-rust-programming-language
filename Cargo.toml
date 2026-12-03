@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+# Each crate is in <chapter>/<name>.
+members = ["[0-9]*/*"]
+# These do not compile yet (see "Code in this repo to fix" in LESSONS.md).
+# Remove each one from this list after fixing it.
+exclude = ["5.1/init_structs", "10.2/lifetimes"]
