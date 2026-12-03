@@ -35,7 +35,7 @@ fn main() {
 fn dbg_ownership() {
     let scale = 2;
     let rect1 = Rectangle {
-        // dgb! borrows and returns the value to width.
+        // dbg! takes ownership of the value and returns it to width.
         width: dbg!(30 * scale),
         height: 50,
     };

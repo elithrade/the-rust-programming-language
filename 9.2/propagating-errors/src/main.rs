@@ -28,8 +28,8 @@ fn read_username_from_file() -> Result<String, io::Error> {
 fn read_username_from_file_short() -> Result<String, io::Error> {
     let mut username_file = File::open("hello.txt")?;
     let mut username = String::new();
-    // ? works the same way as match.
-    // If Ok the result will be returned, otherewise Err will be returned.
+    // ? works almost the same way as match, but also converts the error type using From.
+    // If Ok the expression evaluates to the value, otherwise the function returns Err.
     username_file.read_to_string(&mut username)?;
     Ok(username)
 }

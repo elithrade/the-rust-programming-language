@@ -29,8 +29,8 @@ fn handle_connection(mut stream: TcpStream) {
     let (status_line, filename) = match &request_line[..] {
         "GET / HTTP/1.1" => ("HTTP/1.1 200 OK", "hello.html"),
         "GET /sleep HTTP/1.1" => {
-            // This will block the server for full 5 seconds, during this time it cannot process
-            // other requests.
+            // This blocks one worker of the thread pool for 5 seconds. The other workers can still
+            // process requests.
             thread::sleep(Duration::from_secs(5));
             ("HTTP/1.1 200 OK", "hello.html")
         }

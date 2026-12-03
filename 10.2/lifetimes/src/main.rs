@@ -16,7 +16,7 @@ fn lifetime_2() {
 
     {
         let string2 = String::from("xyz");
-        // For result to be valid in println! string2 must be valid until the end of the inner
+        // For result to be valid in println! string2 must be valid until the end of the outer
         // scope.
         result = longest(string1.as_str(), string2.as_str());
     }

@@ -16,8 +16,8 @@ fn main() {
         data: String::from("other stuff"),
     };
     println!("CustomSmartPointers created");
-    // After this line both _c and _d will be dropped.
-    //
+    // Both _c and _d will be dropped at the end of main, in reverse order of creation.
+    // The second _d below shadows this one but does not drop it.
     let e = CustomSmartPointer {
         data: String::from("some data"),
     };
