@@ -32,8 +32,8 @@ fn main() {
         },
     ];
 
-    // sort_by_key is defined to take a FnMut closure, because it calls the closure multiple times:
-    // once for each item in the slice.
+    // sort_by_key is defined to take a FnMut closure, because it calls the closure multiple times.
+    // The exact number of calls is not guaranteed.
     list.sort_by_key(|r| r.width);
     println!("{:#?}", list);
 

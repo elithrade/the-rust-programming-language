@@ -21,7 +21,7 @@ fn main() {
     match dice_roll {
         3 => add_fancy_hat(),
         7 => remove_fancy_hat(),
-        // Catch all other patterns by using placeholder _ or _other.
+        // Catch all other patterns with _ (binds nothing) or a variable such as other (binds the value).
         _ => reroll(),
     }
 

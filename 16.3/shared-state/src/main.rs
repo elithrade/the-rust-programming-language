@@ -3,10 +3,10 @@ use std::thread;
 
 fn main() {
     // Arc stands for Atomic reference counted.
-    // Arc is thread safe compare to Rc. Rust will compile if we use Rc.
+    // Arc is thread safe compared to Rc. Rust will not compile if we use Rc, as Rc is not Send.
     // The reason we have to use reference counter type is because we pass counter to multiple
-    // threads, and normal mutex will be borrowed by the first thread and cannot be used in a for
-    // loop.
+    // threads, and a plain mutex would be moved into the first thread's closure and could not be
+    // used in the next loop iteration.
     let counter = Arc::new(Mutex::new(0));
     let mut handles = vec![];
 

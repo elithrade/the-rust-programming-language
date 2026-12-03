@@ -34,8 +34,8 @@ fn main() {
     let mut v = vec![1, 2, 3, 4, 5];
 
     let first = &v[0];
-    // Adding a new element to the end will cause new memort allocation and copying old values to new
-    // space.
+    // Adding a new element to the end might cause new memory allocation and copying old values to
+    // new space. Not allowed while first is in use, because push needs a mutable reference to v.
     // v.push(6);
 
     println!("The first element is: {first}");

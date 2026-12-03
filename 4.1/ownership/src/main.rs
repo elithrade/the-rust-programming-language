@@ -4,11 +4,11 @@ fn main() {
     s.push_str(", world!");
     println!("{}", s);
 
-    // s is string literal, stored on stack in memory, cannot be mutated.
+    // s is a string literal. Its text is in the binary, only the &str is on the stack. Immutable.
     // let s = "hello";
     // s.push_str(", world");
 
-    // This is "double free" error, Rust consider s1 is no longer valid.
+    // This is a "borrow of moved value" error. Rust invalidates s1 to prevent a double free.
     // The concept of copying the pointer, length, and capacity without
     // copying the data probably sounds like making a shallow copy.
     // But because Rust also invalidates the first variable,

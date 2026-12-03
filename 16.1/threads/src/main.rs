@@ -4,8 +4,8 @@ fn main() {
     thread::spawn(|| {
         for i in 1..100 {
             println!("hi number {} from the spawned thread!", i);
-            // Stops execution of main thread for short duration allowing a DIFFERENT thread to
-            // run.
+            // Pauses the thread that calls it (the spawned thread here) for a short duration,
+            // allowing a DIFFERENT thread to run.
             thread::sleep(Duration::from_millis(1));
         }
     });

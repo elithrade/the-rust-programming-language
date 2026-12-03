@@ -53,7 +53,7 @@ fn test_3() {
     let word = first_word_2(&s);
 
     // s.clear() needs a mutable reference in order to call clear().
-    // We cannot mix immutable and mutable in the same scope.
+    // We cannot create a mutable reference while an immutable one is still used later (word below).
     // s.clear(); // Compile error!
 
     println!("the first word is: {}", word);
